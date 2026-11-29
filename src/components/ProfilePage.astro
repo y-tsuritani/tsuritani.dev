@@ -1,0 +1,70 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Base from '../layouts/Base.astro';
+import { profile, ui, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const otherLang: Lang = lang === 'ja' ? 'en' : 'ja';
+---
+
+<Base lang={lang} title={ui.siteTitle[lang]} description={ui.description[lang]}>
+  <header class="site-header">
+    <a
+      class="lang-switch"
+      href={getRelativeLocaleUrl(otherLang)}
+      hreflang={otherLang}
+      lang={otherLang}
+    >
+      {ui.switchLang[lang]}
+    </a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>
+        {profile.name[lang]}
+        <span class="name-sub" lang={otherLang}>{profile.nameSub[lang]}</span>
+      </h1>
+      <p class="role">{profile.role[lang]} · {profile.location[lang]}</p>
+      <p class="bio">{profile.bio[lang]}</p>
+    </section>
+
+    <section aria-labelledby="affiliations-heading">
+      <h2 id="affiliations-heading">{ui.affiliationsHeading[lang]}</h2>
+      <ul class="affiliations">
+        {
+          profile.affiliations.map((a) => (
+            <li>
+              {a.url ? <a href={a.url}>{a.org[lang]}</a> : a.org[lang]}
+              <span class="muted">{a.role[lang]}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="links-heading">
+      <h2 id="links-heading">{ui.linksHeading[lang]}</h2>
+      <ul class="links">
+        {
+          profile.links.map((l) => (
+            <li>
+              <a href={l.url} rel="me">
+                <span class="link-label">{l.label}</span>
+                <span class="muted">{l.handle}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; {new Date().getFullYear()} Yuji Tsuritani</small>
+  </footer>
+</Base>
