@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import avatar from '../assets/avatar.jpg';
 import Base from '../layouts/Base.astro';
 import { profile, ui, type Lang } from '../data/profile';
 
@@ -25,6 +27,16 @@ const otherLang: Lang = lang === 'ja' ? 'en' : 'ja';
 
   <main>
     <section class="intro">
+      <Image
+        class="avatar"
+        src={avatar}
+        alt={ui.avatarAlt[lang]}
+        width={128}
+        height={128}
+        densities={[1, 2]}
+        loading="eager"
+        fetchpriority="high"
+      />
       <h1>
         {profile.name[lang]}
         <span class="name-sub" lang={otherLang}>{profile.nameSub[lang]}</span>

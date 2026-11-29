@@ -74,4 +74,8 @@ export const ui = {
   affiliationsHeading: { ja: '所属', en: 'Affiliations' },
   linksHeading: { ja: 'リンク', en: 'Links' },
   switchLang: { ja: 'English', en: '日本語' },
+  avatarAlt: {
+    ja: '釣谷侑司のアイコン（メガネをかけたアルパカのイラスト）',
+    en: 'Avatar of Yuji Tsuritani: an illustration of an alpaca wearing glasses',
+  },
 } satisfies Record<string, Localized>;

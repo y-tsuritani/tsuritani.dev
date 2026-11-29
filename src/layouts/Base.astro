@@ -1,5 +1,7 @@
 ---
+import { getImage } from 'astro:assets';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import avatar from '../assets/avatar.jpg';
 import { languages, type Lang } from '../data/profile';
 import '../styles/global.css';
 
@@ -14,6 +16,9 @@ interface Props {
 const { lang, title, description, path = '' } = Astro.props;
 const canonical = getAbsoluteLocaleUrl(lang, path);
 const ogLocale = { ja: 'ja_JP', en: 'en_US' }[lang];
+// SNS でシェアされたときの画像。アルパカのアイコンを使う（顔写真は使わない）
+const ogImage = await getImage({ src: avatar, width: 512, height: 512, format: 'jpg' });
+const ogImageUrl = new URL(ogImage.src, Astro.site).href;
 ---
 
 <!doctype html>
@@ -31,14 +36,18 @@ const ogLocale = { ja: 'ja_JP', en: 'en_US' }[lang];
       ))
     }
     <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('ja', path)} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Yuji Tsuritani avatar: an alpaca with glasses" />
     <meta name="twitter:card" content="summary" />
   </head>
   <body>

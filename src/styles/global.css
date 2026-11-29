@@ -72,6 +72,14 @@ ul {
   justify-content: flex-end;
 }
 
+.avatar {
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  margin-top: 1rem;
+  border-radius: 50%;
+}
+
 .name-sub {
   display: block;
   margin-top: 0.25rem;
