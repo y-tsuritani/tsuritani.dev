@@ -1,0 +1,33 @@
+# 依存パッケージと GitHub Actions の更新を確認する（#19）
+# 公開から2週間たっていないバージョンは提案させない（cooldown）
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 14
+    groups:
+      # Astro 関連はまとめて1つの PR にする
+      astro:
+        patterns:
+          - 'astro'
+          - '@astrojs/*'
+    commit-message:
+      prefix: 'deps'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: 'ci'
