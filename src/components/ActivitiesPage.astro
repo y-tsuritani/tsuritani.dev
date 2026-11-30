@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
 import ActivityList from './ActivityList.astro';
 import { ui, type Lang } from '../data/profile';
 import { getActivities } from '../lib/collections';
@@ -18,8 +19,11 @@ const activities = await getActivities();
   description={ui.activitiesDescription[lang]}
   path="activities/"
 >
-  <h1>{ui.activitiesHeading[lang]}</h1>
-  <p>{ui.activitiesDescription[lang]}</p>
+  <PageHeader
+    command="ls ./activities"
+    title={ui.activitiesHeading[lang]}
+    description={ui.activitiesDescription[lang]}
+  />
 
   {
     activities.length > 0 ? (

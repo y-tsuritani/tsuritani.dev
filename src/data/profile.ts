@@ -165,6 +165,7 @@ export const ui = {
   certificationsHeading: { ja: '資格', en: 'Certifications' },
   navLabel: { ja: 'サイト内のページ', en: 'Site pages' },
   viewAll: { ja: 'すべて見る', en: 'View all' },
+  sourceCode: { ja: 'このサイトのソースコード', en: 'Source code of this site' },
 
   // 記事（Zenn）
   articlesHeading: { ja: '記事', en: 'Articles' },

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
 import PressList from './PressList.astro';
 import { ui, type Lang } from '../data/profile';
 import { getPress } from '../lib/collections';
@@ -18,9 +19,12 @@ const press = await getPress();
   description={ui.pressDescription[lang]}
   path="press/"
 >
-  <h1>{ui.pressHeading[lang]}</h1>
-  <p>{ui.pressDescription[lang]}</p>
-  {ui.pressJapaneseOnly[lang] && <p class="muted">{ui.pressJapaneseOnly[lang]}</p>}
+  <PageHeader
+    command="ls ./press"
+    title={ui.pressHeading[lang]}
+    description={ui.pressDescription[lang]}
+    note={ui.pressJapaneseOnly[lang]}
+  />
 
   {press.length > 0 ? <PressList lang={lang} items={press} /> : <p>{ui.pressEmpty[lang]}</p>}
 </Base>

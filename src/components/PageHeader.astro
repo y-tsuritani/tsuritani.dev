@@ -1,0 +1,19 @@
+---
+// 記事・活動・報道のページの見出し。上にターミナル風のコマンド（飾り）を出す
+interface Props {
+  /** 見出しの上に出すコマンド（例：ls ./articles）。読み上げの対象にはしない */
+  command: string;
+  title: string;
+  description: string;
+  note?: string;
+}
+
+const { command, title, description, note } = Astro.props;
+---
+
+<header class="page-header">
+  <p class="prompt" aria-hidden="true">{command}</p>
+  <h1>{title}</h1>
+  <p>{description}</p>
+  {note && <p class="muted">{note}</p>}
+</header>

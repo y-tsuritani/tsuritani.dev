@@ -11,14 +11,21 @@ interface Props {
 const { lang, items } = Astro.props;
 ---
 
-<ul class="entry-list">
+<ul class="card-grid">
   {
     items.map(({ data }) => (
-      <li>
-        <time datetime={isoDate(data.publishedAt)}>{formatDate(data.publishedAt, lang)}</time>
-        <a href={data.url} lang="ja">
-          {data.title}
-        </a>
+      <li class="card">
+        <div class="card-head">
+          <time class="card-date" datetime={isoDate(data.publishedAt)}>
+            {formatDate(data.publishedAt, lang)}
+          </time>
+          <span class="badge">Zenn</span>
+        </div>
+        <p class="card-title">
+          <a class="card-link" href={data.url} lang="ja">
+            {data.title}
+          </a>
+        </p>
       </li>
     ))
   }
