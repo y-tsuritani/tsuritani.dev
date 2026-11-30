@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import ActivityList from './ActivityList.astro';
+import { ui, type Lang } from '../data/profile';
+import { getActivities } from '../lib/collections';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const activities = await getActivities();
+---
+
+<Base
+  lang={lang}
+  title={`${ui.activitiesHeading[lang]} | ${ui.siteNameShort[lang]}`}
+  description={ui.activitiesDescription[lang]}
+  path="activities/"
+>
+  <h1>{ui.activitiesHeading[lang]}</h1>
+  <p>{ui.activitiesDescription[lang]}</p>
+
+  {
+    activities.length > 0 ? (
+      <ActivityList lang={lang} items={activities} />
+    ) : (
+      <p>{ui.activitiesEmpty[lang]}</p>
+    )
+  }
+</Base>

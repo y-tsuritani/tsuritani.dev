@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../data/profile';
+import { formatDate, isoDate } from '../lib/format';
+
+interface Props {
+  lang: Lang;
+  items: CollectionEntry<'articles'>[];
+}
+
+const { lang, items } = Astro.props;
+---
+
+<ul class="entry-list">
+  {
+    items.map(({ data }) => (
+      <li>
+        <time datetime={isoDate(data.publishedAt)}>{formatDate(data.publishedAt, lang)}</time>
+        <a href={data.url} lang="ja">
+          {data.title}
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -17,6 +17,19 @@ type Link = {
   handle: string;
 };
 
+type CareerItem = {
+  /** 表示用の年月（例：2026-06） */
+  date: string;
+  title: Localized;
+  detail?: Localized;
+};
+
+type Certification = {
+  name: string;
+  /** 取得年月（例：2026-08） */
+  date: string;
+};
+
 export const profile = {
   name: { ja: '釣谷 侑司', en: 'Yuji Tsuritani' },
   nameSub: { ja: 'Yuji Tsuritani', en: '釣谷 侑司' },
@@ -26,8 +39,14 @@ export const profile = {
   },
   location: { ja: '富山', en: 'Toyama, Japan' },
   bio: {
-    ja: '富山を拠点に、Databricks と Google Cloud でデータ基盤の設計・構築・移行をしています。最近は、セマンティックレイヤーの上で動く AI 分析エージェントづくりと、エンジニア組織のマネジメントに取り組んでいます。',
-    en: 'Based in Toyama, Japan, I design, build, and migrate data platforms on Databricks and Google Cloud. Lately I focus on AI analytics agents built on top of a semantic layer, and on managing an engineering team.',
+    ja: [
+      '富山を拠点に、Databricks と Google Cloud でデータ基盤の設計・構築・移行をしています。最近は、セマンティックレイヤーの上で動く AI 分析エージェントづくりと、エンジニア組織のマネジメントに取り組んでいます。',
+      '東京大学大学院でサービス工学を専攻し、北陸電力で火力プラントの運用保守エンジニアを経験したあと、2022年にデータエンジニアに転身しました。',
+    ],
+    en: [
+      'Based in Toyama, Japan, I design, build, and migrate data platforms on Databricks and Google Cloud. Lately I focus on AI analytics agents built on top of a semantic layer, and on managing an engineering team.',
+      'I studied service engineering at the University of Tokyo graduate school, worked as a thermal power plant operations and maintenance engineer at Hokuriku Electric Power Company, and moved into data engineering in 2022.',
+    ],
   },
   affiliations: [
     {
@@ -55,14 +74,75 @@ export const profile = {
       handle: 'Yuji Tsuritani',
     },
   ],
+  // 経歴（新しい順）。life/career.md の「経歴」を元にしている
+  career: [
+    {
+      date: '2026-06',
+      title: {
+        ja: '株式会社富山エアポート Chief Data Officer（兼務）',
+        en: 'Chief Data Officer (concurrent), Toyama Airport (株式会社富山エアポート)',
+      },
+    },
+    {
+      date: '2025-03',
+      title: {
+        ja: '株式会社ギックス リードデータエンジニア 兼 エンジニアリングマネージャー',
+        en: 'Lead Data Engineer & Engineering Manager, GiXo Ltd.',
+      },
+    },
+    {
+      date: '2022-09',
+      title: { ja: '株式会社ギックス 入社', en: 'Joined GiXo Ltd.' },
+      detail: { ja: 'データエンジニア', en: 'Data Engineer' },
+    },
+    {
+      date: '2017-04',
+      title: { ja: '北陸電力株式会社 入社', en: 'Joined Hokuriku Electric Power Company' },
+      detail: {
+        ja: '火力プラントの運用保守エンジニア',
+        en: 'Thermal power plant operations and maintenance engineer',
+      },
+    },
+    {
+      date: '2016-09',
+      title: {
+        ja: '東京大学大学院 工学系研究科 精密工学専攻 修士課程 修了',
+        en: 'M.Eng., Precision Engineering, Graduate School of Engineering, The University of Tokyo',
+      },
+      detail: { ja: 'サービス工学', en: 'Service engineering' },
+    },
+  ],
+  // 技術領域
+  skills: [
+    'Databricks',
+    'Google Cloud (BigQuery)',
+    'AWS',
+    'Python',
+    'SQL',
+    'Terraform',
+    'GitHub Actions',
+    'Generative AI',
+  ],
+  // 資格（新しい順）。名称と取得年月は LinkedIn の記載に合わせる
+  certifications: [
+    { name: 'Databricks Certified Machine Learning Engineer Associate', date: '2026-08' },
+    { name: 'Databricks Certified Data Analyst Associate', date: '2026-07' },
+    { name: 'Databricks Certified Generative AI Engineer Associate', date: '2026-07' },
+    { name: 'Databricks Certified Data Engineer Associate', date: '2026-06' },
+    { name: 'Google Cloud Professional Cloud Architect', date: '2026-02' },
+    { name: 'Google Cloud Professional Data Engineer', date: '2025-09' },
+  ],
 } satisfies {
   name: Localized;
   nameSub: Localized;
   role: Localized;
   location: Localized;
-  bio: Localized;
+  bio: Localized<string[]>;
   affiliations: Affiliation[];
   links: Link[];
+  career: CareerItem[];
+  skills: string[];
+  certifications: Certification[];
 };
 
 // 画面の見出しなど、プロフィール以外の文言
@@ -79,4 +159,63 @@ export const ui = {
     ja: '釣谷侑司のアイコン（メガネをかけたアルパカのイラスト）',
     en: 'Avatar of Yuji Tsuritani: an illustration of an alpaca wearing glasses',
   },
+  siteNameShort: { ja: '釣谷 侑司', en: 'Yuji Tsuritani' },
+  careerHeading: { ja: '経歴', en: 'Career' },
+  skillsHeading: { ja: '技術領域', en: 'Skills' },
+  certificationsHeading: { ja: '資格', en: 'Certifications' },
+  navLabel: { ja: 'サイト内のページ', en: 'Site pages' },
+  viewAll: { ja: 'すべて見る', en: 'View all' },
+
+  // 記事（Zenn）
+  articlesHeading: { ja: '記事', en: 'Articles' },
+  articlesDescription: {
+    ja: 'Zenn に書いた技術記事の一覧です（最新20件）。',
+    en: 'Technical articles I have written on Zenn (latest 20).',
+  },
+  articlesJapaneseOnly: {
+    ja: '',
+    en: 'All articles are written in Japanese.',
+  },
+  articlesEmpty: {
+    ja: '記事を取得できませんでした。Zenn で直接ご覧ください。',
+    en: 'Could not load the articles. Please see them on Zenn.',
+  },
+  articlesAllOnZenn: { ja: 'すべての記事を Zenn で見る', en: 'See all articles on Zenn' },
+
+  // 活動履歴
+  activitiesHeading: { ja: '活動', en: 'Activities' },
+  activitiesDescription: {
+    ja: '登壇、執筆、ワークショップ、コミュニティ活動などの記録です。',
+    en: 'Talks, writing, workshops, and community activities.',
+  },
+  activitiesEmpty: { ja: 'まだ掲載している活動はありません。', en: 'No activities yet.' },
+
+  // 報道・掲載
+  pressHeading: { ja: '報道・掲載', en: 'Press' },
+  pressDescription: {
+    ja: '報道、プレスリリース、メディアへの掲載です。',
+    en: 'News coverage, press releases, and media appearances.',
+  },
+  pressJapaneseOnly: {
+    ja: '',
+    en: 'Titles are shown as originally published, mostly in Japanese.',
+  },
+  pressEmpty: { ja: 'まだ掲載している記事はありません。', en: 'No press coverage yet.' },
+} satisfies Record<string, Localized>;
+
+// 種別のラベル。content.config.ts の enum と対応させる
+export const activityTypeLabel = {
+  talk: { ja: '登壇', en: 'Talk' },
+  lt: { ja: 'LT', en: 'Lightning talk' },
+  workshop: { ja: 'ワークショップ', en: 'Workshop' },
+  demo: { ja: 'デモ', en: 'Demo' },
+  writing: { ja: '執筆', en: 'Writing' },
+  community: { ja: 'コミュニティ', en: 'Community' },
+} satisfies Record<string, Localized>;
+
+export const pressKindLabel = {
+  'press-release': { ja: 'プレスリリース', en: 'Press release' },
+  news: { ja: '報道', en: 'News' },
+  interview: { ja: 'インタビュー', en: 'Interview' },
+  tv: { ja: 'テレビ', en: 'TV' },
 } satisfies Record<string, Localized>;

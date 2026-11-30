@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PressList from './PressList.astro';
+import { ui, type Lang } from '../data/profile';
+import { getPress } from '../lib/collections';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const press = await getPress();
+---
+
+<Base
+  lang={lang}
+  title={`${ui.pressHeading[lang]} | ${ui.siteNameShort[lang]}`}
+  description={ui.pressDescription[lang]}
+  path="press/"
+>
+  <h1>{ui.pressHeading[lang]}</h1>
+  <p>{ui.pressDescription[lang]}</p>
+  {ui.pressJapaneseOnly[lang] && <p class="muted">{ui.pressJapaneseOnly[lang]}</p>}
+
+  {press.length > 0 ? <PressList lang={lang} items={press} /> : <p>{ui.pressEmpty[lang]}</p>}
+</Base>

@@ -3,7 +3,12 @@ import { Image } from 'astro:assets';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import avatar from '../assets/avatar.jpg';
 import Base from '../layouts/Base.astro';
+import ActivityList from './ActivityList.astro';
+import ArticleList from './ArticleList.astro';
+import PressList from './PressList.astro';
 import { profile, ui, type Lang } from '../data/profile';
+import { getActivities, getArticles, getPress } from '../lib/collections';
+import { formatYearMonth } from '../lib/format';
 
 interface Props {
   lang: Lang;
@@ -11,72 +16,135 @@ interface Props {
 
 const { lang } = Astro.props;
 const otherLang: Lang = lang === 'ja' ? 'en' : 'ja';
+
+// トップページには各セクションの新着を3件ずつ出す
+const LATEST = 3;
+const latestArticles = (await getArticles()).slice(0, LATEST);
+const latestActivities = (await getActivities()).slice(0, LATEST);
+const latestPress = (await getPress()).slice(0, LATEST);
 ---
 
 <Base lang={lang} title={ui.siteTitle[lang]} description={ui.description[lang]}>
-  <header class="site-header">
-    <a
-      class="lang-switch"
-      href={getRelativeLocaleUrl(otherLang)}
-      hreflang={otherLang}
-      lang={otherLang}
-    >
-      {ui.switchLang[lang]}
-    </a>
-  </header>
+  <section class="intro">
+    <Image
+      class="avatar"
+      src={avatar}
+      alt={ui.avatarAlt[lang]}
+      width={128}
+      height={128}
+      densities={[1, 2]}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <h1>
+      {profile.name[lang]}
+      <span class="name-sub" lang={otherLang}>{profile.nameSub[lang]}</span>
+    </h1>
+    <p class="role">{profile.role[lang]} · {profile.location[lang]}</p>
+    {profile.bio[lang].map((paragraph) => <p class="bio">{paragraph}</p>)}
+  </section>
 
-  <main>
-    <section class="intro">
-      <Image
-        class="avatar"
-        src={avatar}
-        alt={ui.avatarAlt[lang]}
-        width={128}
-        height={128}
-        densities={[1, 2]}
-        loading="eager"
-        fetchpriority="high"
-      />
-      <h1>
-        {profile.name[lang]}
-        <span class="name-sub" lang={otherLang}>{profile.nameSub[lang]}</span>
-      </h1>
-      <p class="role">{profile.role[lang]} · {profile.location[lang]}</p>
-      <p class="bio">{profile.bio[lang]}</p>
-    </section>
+  <section aria-labelledby="affiliations-heading">
+    <h2 id="affiliations-heading">{ui.affiliationsHeading[lang]}</h2>
+    <ul class="affiliations">
+      {
+        profile.affiliations.map((a) => (
+          <li>
+            {a.url ? <a href={a.url}>{a.org[lang]}</a> : a.org[lang]}
+            <span class="muted">{a.role[lang]}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
-    <section aria-labelledby="affiliations-heading">
-      <h2 id="affiliations-heading">{ui.affiliationsHeading[lang]}</h2>
-      <ul class="affiliations">
-        {
-          profile.affiliations.map((a) => (
-            <li>
-              {a.url ? <a href={a.url}>{a.org[lang]}</a> : a.org[lang]}
-              <span class="muted">{a.role[lang]}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+  <section aria-labelledby="links-heading">
+    <h2 id="links-heading">{ui.linksHeading[lang]}</h2>
+    <ul class="links">
+      {
+        profile.links.map((l) => (
+          <li>
+            <a href={l.url} rel="me">
+              <span class="link-label">{l.label}</span>
+              <span class="muted">{l.handle}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
-    <section aria-labelledby="links-heading">
-      <h2 id="links-heading">{ui.linksHeading[lang]}</h2>
-      <ul class="links">
-        {
-          profile.links.map((l) => (
-            <li>
-              <a href={l.url} rel="me">
-                <span class="link-label">{l.label}</span>
-                <span class="muted">{l.handle}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-  </main>
+  <section aria-labelledby="career-heading">
+    <h2 id="career-heading">{ui.careerHeading[lang]}</h2>
+    <ul class="entry-list">
+      {
+        profile.career.map((c) => (
+          <li>
+            <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
+            <span class="entry-body">
+              {c.title[lang]}
+              {c.detail && <span class="muted entry-meta">{c.detail[lang]}</span>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
-  <footer class="site-footer">
-    <small>&copy; {new Date().getFullYear()} Yuji Tsuritani</small>
-  </footer>
+  {
+    latestArticles.length > 0 && (
+      <section aria-labelledby="latest-articles-heading">
+        <h2 id="latest-articles-heading">{ui.articlesHeading[lang]}</h2>
+        <ArticleList lang={lang} items={latestArticles} />
+        <p class="more">
+          <a href={getRelativeLocaleUrl(lang, 'articles/')}>{ui.viewAll[lang]}</a>
+        </p>
+      </section>
+    )
+  }
+
+  {
+    latestActivities.length > 0 && (
+      <section aria-labelledby="latest-activities-heading">
+        <h2 id="latest-activities-heading">{ui.activitiesHeading[lang]}</h2>
+        <ActivityList lang={lang} items={latestActivities} />
+        <p class="more">
+          <a href={getRelativeLocaleUrl(lang, 'activities/')}>{ui.viewAll[lang]}</a>
+        </p>
+      </section>
+    )
+  }
+
+  {
+    latestPress.length > 0 && (
+      <section aria-labelledby="latest-press-heading">
+        <h2 id="latest-press-heading">{ui.pressHeading[lang]}</h2>
+        <PressList lang={lang} items={latestPress} />
+        <p class="more">
+          <a href={getRelativeLocaleUrl(lang, 'press/')}>{ui.viewAll[lang]}</a>
+        </p>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="skills-heading">
+    <h2 id="skills-heading">{ui.skillsHeading[lang]}</h2>
+    <ul class="tags">
+      {profile.skills.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="certifications-heading">
+    <h2 id="certifications-heading">{ui.certificationsHeading[lang]}</h2>
+    <ul class="entry-list">
+      {
+        profile.certifications.map((c) => (
+          <li>
+            <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
+            <span class="entry-body">{c.name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>

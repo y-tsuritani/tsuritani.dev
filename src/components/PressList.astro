@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { pressKindLabel, type Lang } from '../data/profile';
+import { formatDate, isoDate } from '../lib/format';
+
+interface Props {
+  lang: Lang;
+  items: CollectionEntry<'press'>[];
+}
+
+const { lang, items } = Astro.props;
+---
+
+<ul class="entry-list">
+  {
+    items.map(({ data }) => (
+      <li>
+        <time datetime={isoDate(data.date)}>{formatDate(data.date, lang)}</time>
+        <span class="entry-body">
+          <a href={data.url} lang="ja">
+            {data.title}
+          </a>
+          <span class="muted entry-meta">
+            <span lang="ja">{data.outlet}</span> · {pressKindLabel[data.kind][lang]}
+          </span>
+        </span>
+      </li>
+    ))
+  }
+</ul>

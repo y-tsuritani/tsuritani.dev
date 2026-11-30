@@ -69,7 +69,6 @@ ul {
 
 .site-header {
   display: flex;
-  justify-content: flex-end;
 }
 
 .avatar {
@@ -127,4 +126,77 @@ ul {
 .site-footer {
   margin-top: 3rem;
   color: var(--muted);
+}
+
+/* ヘッダーとナビゲーション */
+.site-header {
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-header .site-name {
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.site-header a[aria-current='page'] {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* 記事・活動・報道の一覧 */
+.entry-list li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.entry-list time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry-meta {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 30rem) {
+  .entry-list li {
+    grid-template-columns: 1fr;
+  }
+}
+
+.more {
+  margin-top: 0.75rem;
+}
+
+/* 技術領域のタグ */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tags li {
+  padding: 0.15rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
 }

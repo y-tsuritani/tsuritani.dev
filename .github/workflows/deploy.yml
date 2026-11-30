@@ -3,6 +3,9 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # Zenn の新しい記事を取り込むため、毎日 6:00（日本時間）に再ビルドする
+  schedule:
+    - cron: '0 21 * * *'
   workflow_dispatch:
 
 permissions:
