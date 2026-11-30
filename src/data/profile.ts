@@ -39,9 +39,10 @@ export const profile = {
       url: 'https://www.gixo.jp/',
     },
     {
-      org: { ja: '株式会社富山エアポート', en: 'Toyama Airport Co., Ltd.' },
+      // 公式の英語社名がないため、英語版も日本語の正式名称を使い、括弧で説明を添える
+      org: { ja: '株式会社富山エアポート', en: '株式会社富山エアポート (Toyama Airport)' },
       role: { ja: 'Chief Data Officer（兼務）', en: 'Chief Data Officer (concurrent)' },
-      url: 'https://www.toyama-airport.jp/',
+      url: 'https://www.toyama-airport.co.jp/company',
     },
   ],
   links: [
@@ -74,4 +75,8 @@ export const ui = {
   affiliationsHeading: { ja: '所属', en: 'Affiliations' },
   linksHeading: { ja: 'リンク', en: 'Links' },
   switchLang: { ja: 'English', en: '日本語' },
+  avatarAlt: {
+    ja: '釣谷侑司のアイコン（メガネをかけたアルパカのイラスト）',
+    en: 'Avatar of Yuji Tsuritani: an illustration of an alpaca wearing glasses',
+  },
 } satisfies Record<string, Localized>;
