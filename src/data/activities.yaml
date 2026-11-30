@@ -27,3 +27,17 @@
     ja: BuriKaigi（北陸の IT カンファレンス）
     en: BuriKaigi (an IT conference in Hokuriku, Japan)
   url: https://burikaigi.dev/
+
+- id: 2026-code-for-toyama-organizer
+  date: 2026-01-01
+  period:
+    ja: 2026年〜
+    en: 2026 –
+  type: community
+  title:
+    ja: Code for Toyama 運営
+    en: Organizer, Code for Toyama
+  event:
+    ja: Code for Toyama（富山のシビックテックコミュニティ）
+    en: Code for Toyama (a civic tech community in Toyama)
+  url: https://codefortoyama.connpass.com/
