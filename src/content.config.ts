@@ -4,16 +4,16 @@ import { z } from 'astro/zod';
 import { fetchZennArticles } from './lib/zenn';
 
 /**
- * Zenn の記事をビルド時に取得するローダー。
+ * Zenn の記事をビルド時に取得するローダー（API、だめなら RSS）。
  * 取得に失敗してもビルドは通す。その場合はストアを消さないので、
  * キャッシュがあれば前回のデータ、なければ空の一覧になる。
  */
 const zennLoader: Loader = {
-  name: 'zenn-rss',
+  name: 'zenn',
   load: async ({ store, logger, parseData, generateDigest }) => {
     let articles;
     try {
-      articles = await fetchZennArticles();
+      articles = await fetchZennArticles((message) => logger.warn(message));
     } catch (error) {
       logger.warn(`Zenn の記事を取得できませんでした。前回のデータか空の一覧を使います: ${error}`);
       return;
@@ -31,9 +31,12 @@ const articles = defineCollection({
   loader: zennLoader,
   schema: z.object({
     id: z.string(),
-    title: z.string(),
-    url: z.url(),
+    title: z.object({ ja: z.string(), en: z.string() }),
+    url: z.object({ ja: z.url(), en: z.url() }),
+    translated: z.boolean(),
     publishedAt: z.coerce.date(),
+    emoji: z.string().optional(),
+    likes: z.number().int().nonnegative().optional(),
   }),
 });
 

@@ -170,13 +170,14 @@ export const ui = {
   // 記事（Zenn）
   articlesHeading: { ja: '記事', en: 'Articles' },
   articlesDescription: {
-    ja: 'Zenn に書いた技術記事の一覧です（最新20件）。',
-    en: 'Technical articles I have written on Zenn (latest 20).',
+    ja: 'Zenn に書いた技術記事の一覧です。',
+    en: 'Technical articles I have written on Zenn.',
   },
-  articlesJapaneseOnly: {
+  articlesTranslationNote: {
     ja: '',
-    en: 'All articles are written in Japanese.',
+    en: 'The originals are in Japanese. English versions are translated automatically by Zenn.',
   },
+  articleLikes: { ja: 'いいね', en: 'likes' },
   articlesEmpty: {
     ja: '記事を取得できませんでした。Zenn で直接ご覧ください。',
     en: 'Could not load the articles. Please see them on Zenn.',
