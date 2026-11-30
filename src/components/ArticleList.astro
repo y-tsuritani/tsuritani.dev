@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import type { Lang } from '../data/profile';
+import { ui, type Lang } from '../data/profile';
 import { formatDate, isoDate } from '../lib/format';
 
 interface Props {
@@ -13,20 +13,32 @@ const { lang, items } = Astro.props;
 
 <ul class="card-grid">
   {
-    items.map(({ data }) => (
-      <li class="card">
-        <div class="card-head">
-          <time class="card-date" datetime={isoDate(data.publishedAt)}>
-            {formatDate(data.publishedAt, lang)}
-          </time>
-          <span class="badge">Zenn</span>
-        </div>
-        <p class="card-title">
-          <a class="card-link" href={data.url} lang="ja">
-            {data.title}
-          </a>
-        </p>
-      </li>
-    ))
+    items.map(({ data }) => {
+      // 英語版がない記事は、英語版サイトでも日本語の記事を出す
+      const articleLang: Lang = lang === 'en' && data.translated ? 'en' : 'ja';
+      return (
+        <li class="card article-card">
+          <span class="article-emoji" aria-hidden="true">
+            {data.emoji ?? '📝'}
+          </span>
+          <div class="article-body">
+            <p class="card-title">
+              <a class="card-link" href={data.url[lang]} lang={articleLang}>
+                {data.title[lang]}
+              </a>
+            </p>
+            <p class="card-meta article-meta">
+              <time datetime={isoDate(data.publishedAt)}>{formatDate(data.publishedAt, lang)}</time>
+              {data.likes !== undefined && (
+                <span class="likes">
+                  <span aria-hidden="true">♥</span> {data.likes}
+                  <span class="visually-hidden">{ui.articleLikes[lang]}</span>
+                </span>
+              )}
+            </p>
+          </div>
+        </li>
+      );
+    })
   }
 </ul>

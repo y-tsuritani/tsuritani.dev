@@ -24,7 +24,7 @@ const articles = await getArticles();
     command="ls ./articles"
     title={ui.articlesHeading[lang]}
     description={ui.articlesDescription[lang]}
-    note={ui.articlesJapaneseOnly[lang]}
+    note={ui.articlesTranslationNote[lang]}
   />
 
   {articles.length > 0 ? <ArticleList lang={lang} items={articles} /> : <p>{ui.articlesEmpty[lang]}</p>}
