@@ -25,7 +25,7 @@ const latestPress = (await getPress()).slice(0, LATEST);
 ---
 
 <Base lang={lang} title={ui.siteTitle[lang]} description={ui.description[lang]}>
-  <section class="intro">
+  <section class="hero">
     <Image
       class="avatar"
       src={avatar}
@@ -36,22 +36,33 @@ const latestPress = (await getPress()).slice(0, LATEST);
       loading="eager"
       fetchpriority="high"
     />
-    <h1>
-      {profile.name[lang]}
-      <span class="name-sub" lang={otherLang}>{profile.nameSub[lang]}</span>
-    </h1>
-    <p class="role">{profile.role[lang]} · {profile.location[lang]}</p>
-    {profile.bio[lang].map((paragraph) => <p class="bio">{paragraph}</p>)}
+    <div>
+      <p class="prompt" aria-hidden="true">whoami<span class="cursor"></span></p>
+      <h1>
+        {profile.name[lang]}
+        <span class="name-sub" lang={otherLang}>{profile.nameSub[lang]}</span>
+      </h1>
+      <p class="role">{profile.role[lang]} @ {profile.location[lang]}</p>
+      {profile.bio[lang].map((paragraph) => <p class="bio">{paragraph}</p>)}
+    </div>
   </section>
 
   <section aria-labelledby="affiliations-heading">
     <h2 id="affiliations-heading">{ui.affiliationsHeading[lang]}</h2>
-    <ul class="affiliations">
+    <ul class="card-grid">
       {
         profile.affiliations.map((a) => (
-          <li>
-            {a.url ? <a href={a.url}>{a.org[lang]}</a> : a.org[lang]}
-            <span class="muted">{a.role[lang]}</span>
+          <li class="card">
+            <p class="card-title">
+              {a.url ? (
+                <a class="card-link" href={a.url}>
+                  {a.org[lang]}
+                </a>
+              ) : (
+                a.org[lang]
+              )}
+            </p>
+            <p class="card-meta">{a.role[lang]}</p>
           </li>
         ))
       }
@@ -60,14 +71,14 @@ const latestPress = (await getPress()).slice(0, LATEST);
 
   <section aria-labelledby="links-heading">
     <h2 id="links-heading">{ui.linksHeading[lang]}</h2>
-    <ul class="links">
+    <ul class="card-grid compact">
       {
         profile.links.map((l) => (
-          <li>
-            <a href={l.url} rel="me">
-              <span class="link-label">{l.label}</span>
-              <span class="muted">{l.handle}</span>
+          <li class="card">
+            <a class="card-link" href={l.url} rel="me">
+              {l.label}
             </a>
+            <span class="card-label">{l.handle}</span>
           </li>
         ))
       }
@@ -76,14 +87,14 @@ const latestPress = (await getPress()).slice(0, LATEST);
 
   <section aria-labelledby="career-heading">
     <h2 id="career-heading">{ui.careerHeading[lang]}</h2>
-    <ul class="entry-list">
+    <ul class="timeline">
       {
         profile.career.map((c) => (
           <li>
             <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
-            <span class="entry-body">
+            <span class="timeline-body">
               {c.title[lang]}
-              {c.detail && <span class="muted entry-meta">{c.detail[lang]}</span>}
+              {c.detail && <span class="timeline-detail">{c.detail[lang]}</span>}
             </span>
           </li>
         ))
@@ -136,12 +147,12 @@ const latestPress = (await getPress()).slice(0, LATEST);
 
   <section aria-labelledby="certifications-heading">
     <h2 id="certifications-heading">{ui.certificationsHeading[lang]}</h2>
-    <ul class="entry-list">
+    <ul class="timeline">
       {
         profile.certifications.map((c) => (
           <li>
             <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
-            <span class="entry-body">{c.name}</span>
+            <span class="timeline-body">{c.name}</span>
           </li>
         ))
       }

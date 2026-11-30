@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import avatar from '../assets/avatar.jpg';
 import SiteHeader from '../components/SiteHeader.astro';
-import { languages, type Lang } from '../data/profile';
+import { languages, ui, type Lang } from '../data/profile';
 import '../styles/global.css';
 
 interface Props {
@@ -20,6 +20,7 @@ const ogLocale = { ja: 'ja_JP', en: 'en_US' }[lang];
 // SNS でシェアされたときの画像。アルパカのアイコンを使う（顔写真は使わない）
 const ogImage = await getImage({ src: avatar, width: 512, height: 512, format: 'jpg' });
 const ogImageUrl = new URL(ogImage.src, Astro.site).href;
+const REPOSITORY_URL = 'https://github.com/y-tsuritani/tsuritani.dev';
 ---
 
 <!doctype html>
@@ -28,6 +29,7 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0a0c10" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -53,11 +55,14 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).href;
   </head>
   <body>
     <SiteHeader lang={lang} path={path} />
-    <main>
+    <main class="container">
       <slot />
     </main>
     <footer class="site-footer">
-      <small>&copy; {new Date().getFullYear()} Yuji Tsuritani</small>
+      <div class="container">
+        <small>&copy; {new Date().getFullYear()} Yuji Tsuritani</small>
+        <a href={REPOSITORY_URL}>{ui.sourceCode[lang]}</a>
+      </div>
     </footer>
   </body>
 </html>
