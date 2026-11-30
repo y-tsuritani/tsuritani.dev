@@ -249,15 +249,6 @@ section + section {
   box-shadow: 0 0 0 6px rgb(126 231 135 / 0.08);
 }
 
-.name-sub {
-  display: block;
-  margin-top: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: normal;
-  color: var(--muted);
-}
-
 .role {
   margin: 0 0 1.25rem;
   font-family: var(--font-mono);

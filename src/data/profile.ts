@@ -33,8 +33,8 @@ type Certification = {
 };
 
 export const profile = {
-  name: { ja: '釣谷 侑司', en: 'Yuji Tsuritani' },
-  nameSub: { ja: 'Yuji Tsuritani', en: '釣谷 侑司' },
+  // 氏名はローマ字だけにする（漢字の氏名は出さない。AGENTS.md）
+  name: { ja: 'Yuji Tsuritani', en: 'Yuji Tsuritani' },
   role: {
     ja: 'データエンジニア / エンジニアリングマネージャー',
     en: 'Data Engineer / Engineering Manager',
@@ -152,7 +152,6 @@ export const profile = {
   ],
 } satisfies {
   name: Localized;
-  nameSub: Localized;
   role: Localized;
   location: Localized;
   bio: Localized<string[]>;
@@ -165,19 +164,19 @@ export const profile = {
 
 // 画面の見出しなど、プロフィール以外の文言
 export const ui = {
-  siteTitle: { ja: '釣谷 侑司 | tsuritani.dev', en: 'Yuji Tsuritani | tsuritani.dev' },
+  siteTitle: { ja: 'Yuji Tsuritani | tsuritani.dev', en: 'Yuji Tsuritani | tsuritani.dev' },
   description: {
-    ja: '富山を拠点にするデータエンジニア、釣谷侑司のポートフォリオ。データ基盤、AI 分析エージェント、エンジニア組織づくりについての発信と活動をまとめています。',
+    ja: '富山を拠点にするデータエンジニア、Yuji Tsuritani のポートフォリオ。データ基盤、AI 分析エージェント、エンジニア組織づくりについての発信と活動をまとめています。',
     en: 'Portfolio of Yuji Tsuritani, a data engineer based in Toyama, Japan. Writing and activities on data platforms, AI analytics agents, and building engineering teams.',
   },
   affiliationsHeading: { ja: '所属', en: 'Affiliations' },
   linksHeading: { ja: 'リンク', en: 'Links' },
   switchLang: { ja: 'English', en: '日本語' },
   avatarAlt: {
-    ja: '釣谷侑司のアイコン（メガネをかけたアルパカのイラスト）',
+    ja: 'Yuji Tsuritani のアイコン（メガネをかけたアルパカのイラスト）',
     en: 'Avatar of Yuji Tsuritani: an illustration of an alpaca wearing glasses',
   },
-  siteNameShort: { ja: '釣谷 侑司', en: 'Yuji Tsuritani' },
+  siteNameShort: { ja: 'Yuji Tsuritani', en: 'Yuji Tsuritani' },
   careerHeading: { ja: '経歴', en: 'Career' },
   skillsHeading: { ja: '技術領域', en: 'Skills' },
   certificationsHeading: { ja: '資格', en: 'Certifications' },
