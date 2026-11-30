@@ -3,6 +3,10 @@ import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { fetchZennArticles } from './lib/zenn';
 
+// 外から取ってくる URL や手で書く URL は https だけにする。z.url() だけでは javascript: なども通る（#19）
+const httpsUrl = () => z.url({ protocol: /^https$/ });
+const zennUrl = () => z.url({ protocol: /^https$/, hostname: /^zenn\.dev$/ });
+
 /**
  * Zenn の記事をビルド時に取得するローダー（API、だめなら RSS）。
  * 取得に失敗してもビルドは通す。その場合はストアを消さないので、
@@ -18,12 +22,20 @@ const zennLoader: Loader = {
       logger.warn(`Zenn の記事を取得できませんでした。前回のデータか空の一覧を使います: ${error}`);
       return;
     }
-    store.clear();
+    // スキーマに合わない記事（zenn.dev 以外の URL など）は、ビルドを止めずにその記事だけ飛ばす
+    const valid = [];
     for (const article of articles) {
-      const data = await parseData({ id: article.id, data: article });
-      store.set({ id: article.id, data, digest: generateDigest(data) });
+      try {
+        valid.push(await parseData({ id: article.id, data: article }));
+      } catch (error) {
+        logger.warn(`Zenn の記事「${article.id}」を飛ばしました: ${error}`);
+      }
     }
-    logger.info(`Zenn の記事を ${articles.length} 件取得しました`);
+    store.clear();
+    for (const data of valid) {
+      store.set({ id: data.id, data, digest: generateDigest(data) });
+    }
+    logger.info(`Zenn の記事を ${valid.length} 件取得しました`);
   },
 };
 
@@ -32,7 +44,7 @@ const articles = defineCollection({
   schema: z.object({
     id: z.string(),
     title: z.object({ ja: z.string(), en: z.string() }),
-    url: z.object({ ja: z.url(), en: z.url() }),
+    url: z.object({ ja: zennUrl(), en: zennUrl() }),
     translated: z.boolean(),
     publishedAt: z.coerce.date(),
     emoji: z.string().optional(),
@@ -50,7 +62,7 @@ const activities = defineCollection({
     type: z.enum(['talk', 'lt', 'workshop', 'demo', 'writing', 'community']),
     title: z.object({ ja: z.string(), en: z.string() }),
     event: z.object({ ja: z.string(), en: z.string() }).optional(),
-    url: z.url().optional(),
+    url: httpsUrl().optional(),
   }),
 });
 
@@ -62,7 +74,7 @@ const press = defineCollection({
     title: z.string(),
     outlet: z.string(),
     kind: z.enum(['press-release', 'news', 'interview', 'tv']),
-    url: z.url(),
+    url: httpsUrl(),
   }),
 });
 
