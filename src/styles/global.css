@@ -186,3 +186,17 @@ ul {
 .more {
   margin-top: 0.75rem;
 }
+
+/* 技術領域のタグ */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tags li {
+  padding: 0.15rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}

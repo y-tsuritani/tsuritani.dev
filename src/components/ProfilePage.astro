@@ -8,6 +8,7 @@ import ArticleList from './ArticleList.astro';
 import PressList from './PressList.astro';
 import { profile, ui, type Lang } from '../data/profile';
 import { getActivities, getArticles, getPress } from '../lib/collections';
+import { formatYearMonth } from '../lib/format';
 
 interface Props {
   lang: Lang;
@@ -40,7 +41,7 @@ const latestPress = (await getPress()).slice(0, LATEST);
       <span class="name-sub" lang={otherLang}>{profile.nameSub[lang]}</span>
     </h1>
     <p class="role">{profile.role[lang]} · {profile.location[lang]}</p>
-    <p class="bio">{profile.bio[lang]}</p>
+    {profile.bio[lang].map((paragraph) => <p class="bio">{paragraph}</p>)}
   </section>
 
   <section aria-labelledby="affiliations-heading">
@@ -67,6 +68,23 @@ const latestPress = (await getPress()).slice(0, LATEST);
               <span class="link-label">{l.label}</span>
               <span class="muted">{l.handle}</span>
             </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="career-heading">
+    <h2 id="career-heading">{ui.careerHeading[lang]}</h2>
+    <ul class="entry-list">
+      {
+        profile.career.map((c) => (
+          <li>
+            <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
+            <span class="entry-body">
+              {c.title[lang]}
+              {c.detail && <span class="muted entry-meta">{c.detail[lang]}</span>}
+            </span>
           </li>
         ))
       }
@@ -108,4 +126,25 @@ const latestPress = (await getPress()).slice(0, LATEST);
       </section>
     )
   }
+
+  <section aria-labelledby="skills-heading">
+    <h2 id="skills-heading">{ui.skillsHeading[lang]}</h2>
+    <ul class="tags">
+      {profile.skills.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="certifications-heading">
+    <h2 id="certifications-heading">{ui.certificationsHeading[lang]}</h2>
+    <ul class="entry-list">
+      {
+        profile.certifications.map((c) => (
+          <li>
+            <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
+            <span class="entry-body">{c.name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>

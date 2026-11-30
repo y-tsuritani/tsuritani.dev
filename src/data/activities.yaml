@@ -13,3 +13,17 @@
     ja: ギックス富山オフィス お披露目会
     en: GiXo Toyama Office opening event
   url: https://prtimes.jp/main/html/rd/p/000000361.000080464.html
+
+- id: 2026-burikaigi-staff
+  date: 2026-01-01
+  period:
+    ja: 2026年〜
+    en: 2026 –
+  type: community
+  title:
+    ja: BuriKaigi 年間ボランティアスタッフ
+    en: Year-round volunteer staff, BuriKaigi
+  event:
+    ja: BuriKaigi（北陸の IT カンファレンス）
+    en: BuriKaigi (an IT conference in Hokuriku, Japan)
+  url: https://burikaigi.dev/

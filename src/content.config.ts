@@ -42,6 +42,8 @@ const activities = defineCollection({
   loader: file('src/data/activities.yaml'),
   schema: z.object({
     date: z.coerce.date(),
+    // 継続中の活動など、日付の代わりに期間を表示したいとき（例：2026年〜）。並び順には date を使う
+    period: z.object({ ja: z.string(), en: z.string() }).optional(),
     type: z.enum(['talk', 'lt', 'workshop', 'demo', 'writing', 'community']),
     title: z.object({ ja: z.string(), en: z.string() }),
     event: z.object({ ja: z.string(), en: z.string() }).optional(),

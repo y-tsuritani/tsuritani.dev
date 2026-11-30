@@ -15,7 +15,9 @@ const { lang, items } = Astro.props;
   {
     items.map(({ data }) => (
       <li>
-        <time datetime={isoDate(data.date)}>{formatDate(data.date, lang)}</time>
+        <time datetime={isoDate(data.date)}>
+          {data.period ? data.period[lang] : formatDate(data.date, lang)}
+        </time>
         <span class="entry-body">
           {data.url ? <a href={data.url}>{data.title[lang]}</a> : data.title[lang]}
           <span class="muted entry-meta">
