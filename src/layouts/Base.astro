@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import avatar from '../assets/avatar.jpg';
+import SiteHeader from '../components/SiteHeader.astro';
 import { languages, type Lang } from '../data/profile';
 import '../styles/global.css';
 
@@ -51,6 +52,12 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).href;
     <meta name="twitter:card" content="summary" />
   </head>
   <body>
-    <slot />
+    <SiteHeader lang={lang} path={path} />
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <small>&copy; {new Date().getFullYear()} Yuji Tsuritani</small>
+    </footer>
   </body>
 </html>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleList from './ArticleList.astro';
+import { ui, type Lang } from '../data/profile';
+import { getArticles } from '../lib/collections';
+import { ZENN_PROFILE_URL } from '../lib/zenn';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const articles = await getArticles();
+---
+
+<Base
+  lang={lang}
+  title={`${ui.articlesHeading[lang]} | ${ui.siteNameShort[lang]}`}
+  description={ui.articlesDescription[lang]}
+  path="articles/"
+>
+  <h1>{ui.articlesHeading[lang]}</h1>
+  <p>{ui.articlesDescription[lang]}</p>
+  {ui.articlesJapaneseOnly[lang] && <p class="muted">{ui.articlesJapaneseOnly[lang]}</p>}
+
+  {articles.length > 0 ? <ArticleList lang={lang} items={articles} /> : <p>{ui.articlesEmpty[lang]}</p>}
+
+  <p class="more"><a href={ZENN_PROFILE_URL}>{ui.articlesAllOnZenn[lang]}</a></p>
+</Base>

@@ -1,0 +1,46 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { ui, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+  /** ロケールを除いた現在のパス（例：''、'articles/'） */
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const otherLang: Lang = lang === 'ja' ? 'en' : 'ja';
+
+const navItems = [
+  { path: 'articles/', label: ui.articlesHeading[lang] },
+  { path: 'activities/', label: ui.activitiesHeading[lang] },
+  { path: 'press/', label: ui.pressHeading[lang] },
+];
+---
+
+<header class="site-header">
+  <a class="site-name" href={getRelativeLocaleUrl(lang)} aria-current={path === '' ? 'page' : undefined}>
+    {ui.siteNameShort[lang]}
+  </a>
+  <nav aria-label={ui.navLabel[lang]}>
+    <ul>
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={getRelativeLocaleUrl(lang, item.path)}
+              aria-current={path === item.path ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={getRelativeLocaleUrl(otherLang, path)} hreflang={otherLang} lang={otherLang}>
+          {ui.switchLang[lang]}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

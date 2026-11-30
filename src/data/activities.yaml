@@ -1,0 +1,15 @@
+# 活動履歴（登壇、執筆、ワークショップ、デモ、コミュニティ活動）
+# - 終わってから載せる。これから参加する対面イベントの予定は書かない
+# - id は一意な英数字。並び順は自由（表示時に日付の新しい順に並べる）
+# - type: talk / lt / workshop / demo / writing / community
+
+- id: 2026-10-toyama-office-aip-demo
+  date: 2026-10-07
+  type: demo
+  title:
+    ja: AI-Informed Platform（AIP）で空港内売店データを AI 分析する実演
+    en: Live demo of AI analysis on airport shop data with AI-Informed Platform (AIP)
+  event:
+    ja: ギックス富山オフィス お披露目会
+    en: GiXo Toyama Office opening event
+  url: https://prtimes.jp/main/html/rd/p/000000361.000080464.html

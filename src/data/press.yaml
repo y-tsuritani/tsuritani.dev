@@ -1,0 +1,55 @@
+# 報道・メディア掲載
+# - title と outlet は掲載時の表記のまま書く（翻訳しない）
+# - 同じ発表が複数の場所に載っている場合は、代表の1件だけを載せる
+# - 記事本文に市区町村など、載せない情報が書かれていないか確認してから追加する
+# - id は一意な英数字。並び順は自由（表示時に日付の新しい順に並べる）
+# - kind: press-release / news / interview / tv
+
+- id: 2026-10-toyama-shimbun-office
+  date: 2026-10-08
+  title: 富山空港にオフィス　都内上場企業が開設
+  outlet: 富山新聞
+  kind: news
+  url: https://www.hokkoku.co.jp/articles/-/2252726
+
+- id: 2026-10-chihososei-journal-office
+  date: 2026-10-08
+  title: 東京の企業が富山の空港にオフィス開設、AIやデータを駆使して空港の高度化を支援
+  outlet: 地方創生ジャーナル
+  kind: news
+  url: https://chihososei-journal.jp/topics/900106/
+
+- id: 2026-10-kitanippon-office
+  date: 2026-10-07
+  title: 富山空港に新オフィス、意匠には高岡銅器や県産スギ　ＩＴコンサルタントのギックス（東京）
+  outlet: 北日本新聞
+  kind: news
+  url: https://webun.jp/articles/-/1106948
+
+- id: 2026-10-prtimes-toyama-office
+  date: 2026-10-07
+  title: ギックス、「富山高山すし空港」内にオフィス開設　AI・データを活用した空港運営の変革、空港起点の新たな産業・雇用創出拠点が始動
+  outlet: PR TIMES
+  kind: press-release
+  url: https://prtimes.jp/main/html/rd/p/000000361.000080464.html
+
+- id: 2026-06-kabutan-agreement
+  date: 2026-06-09
+  title: ギックス---富山エアポートと包括連携協定を締結し空港DX推進へ
+  outlet: 株探
+  kind: news
+  url: https://kabutan.jp/news/marketnews/?b=n202606090488
+
+- id: 2026-06-kitanippon-agreement
+  date: 2026-06-05
+  title: 富山空港の利用増支援　ＩＴコンサル企業が新オフィス、県内採用にも意欲
+  outlet: 北日本新聞
+  kind: news
+  url: https://webun.jp/articles/-/1032078
+
+- id: 2026-06-gixo-agreement
+  date: 2026-06-04
+  title: ギックスと富山エアポート、包括連携協定を締結― 空港内にオフィス開設、データに基づく運営変革と人材循環・地域活性化を推進 ―
+  outlet: ギックス
+  kind: press-release
+  url: https://www.gixo.jp/news-press/30649/

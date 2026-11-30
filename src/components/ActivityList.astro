@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { activityTypeLabel, type Lang } from '../data/profile';
+import { formatDate, isoDate } from '../lib/format';
+
+interface Props {
+  lang: Lang;
+  items: CollectionEntry<'activities'>[];
+}
+
+const { lang, items } = Astro.props;
+---
+
+<ul class="entry-list">
+  {
+    items.map(({ data }) => (
+      <li>
+        <time datetime={isoDate(data.date)}>{formatDate(data.date, lang)}</time>
+        <span class="entry-body">
+          {data.url ? <a href={data.url}>{data.title[lang]}</a> : data.title[lang]}
+          <span class="muted entry-meta">
+            {activityTypeLabel[data.type][lang]}
+            {data.event && <> · {data.event[lang]}</>}
+          </span>
+        </span>
+      </li>
+    ))
+  }
+</ul>

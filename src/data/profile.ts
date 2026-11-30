@@ -79,4 +79,60 @@ export const ui = {
     ja: '釣谷侑司のアイコン（メガネをかけたアルパカのイラスト）',
     en: 'Avatar of Yuji Tsuritani: an illustration of an alpaca wearing glasses',
   },
+  siteNameShort: { ja: '釣谷 侑司', en: 'Yuji Tsuritani' },
+  navLabel: { ja: 'サイト内のページ', en: 'Site pages' },
+  viewAll: { ja: 'すべて見る', en: 'View all' },
+
+  // 記事（Zenn）
+  articlesHeading: { ja: '記事', en: 'Articles' },
+  articlesDescription: {
+    ja: 'Zenn に書いた技術記事の一覧です（最新20件）。',
+    en: 'Technical articles I have written on Zenn (latest 20).',
+  },
+  articlesJapaneseOnly: {
+    ja: '',
+    en: 'All articles are written in Japanese.',
+  },
+  articlesEmpty: {
+    ja: '記事を取得できませんでした。Zenn で直接ご覧ください。',
+    en: 'Could not load the articles. Please see them on Zenn.',
+  },
+  articlesAllOnZenn: { ja: 'すべての記事を Zenn で見る', en: 'See all articles on Zenn' },
+
+  // 活動履歴
+  activitiesHeading: { ja: '活動', en: 'Activities' },
+  activitiesDescription: {
+    ja: '登壇、執筆、ワークショップ、コミュニティ活動などの記録です。',
+    en: 'Talks, writing, workshops, and community activities.',
+  },
+  activitiesEmpty: { ja: 'まだ掲載している活動はありません。', en: 'No activities yet.' },
+
+  // 報道・掲載
+  pressHeading: { ja: '報道・掲載', en: 'Press' },
+  pressDescription: {
+    ja: '報道、プレスリリース、メディアへの掲載です。',
+    en: 'News coverage, press releases, and media appearances.',
+  },
+  pressJapaneseOnly: {
+    ja: '',
+    en: 'Titles are shown as originally published, mostly in Japanese.',
+  },
+  pressEmpty: { ja: 'まだ掲載している記事はありません。', en: 'No press coverage yet.' },
+} satisfies Record<string, Localized>;
+
+// 種別のラベル。content.config.ts の enum と対応させる
+export const activityTypeLabel = {
+  talk: { ja: '登壇', en: 'Talk' },
+  lt: { ja: 'LT', en: 'Lightning talk' },
+  workshop: { ja: 'ワークショップ', en: 'Workshop' },
+  demo: { ja: 'デモ', en: 'Demo' },
+  writing: { ja: '執筆', en: 'Writing' },
+  community: { ja: 'コミュニティ', en: 'Community' },
+} satisfies Record<string, Localized>;
+
+export const pressKindLabel = {
+  'press-release': { ja: 'プレスリリース', en: 'Press release' },
+  news: { ja: '報道', en: 'News' },
+  interview: { ja: 'インタビュー', en: 'Interview' },
+  tv: { ja: 'テレビ', en: 'TV' },
 } satisfies Record<string, Localized>;
