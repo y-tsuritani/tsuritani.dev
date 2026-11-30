@@ -152,7 +152,15 @@ const latestPress = (await getPress()).slice(0, LATEST);
         profile.certifications.map((c) => (
           <li>
             <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
-            <span class="timeline-body">{c.name}</span>
+            <span class="timeline-body">
+              {c.name}
+              {c.url && (
+                <a class="credential-link" href={c.url}>
+                  {ui.credentialLink[lang]}
+                  <span class="visually-hidden"> {c.name}</span>
+                </a>
+              )}
+            </span>
           </li>
         ))
       }

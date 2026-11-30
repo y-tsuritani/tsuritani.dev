@@ -73,7 +73,7 @@ const press = defineCollection({
     date: z.coerce.date(),
     title: z.string(),
     outlet: z.string(),
-    kind: z.enum(['press-release', 'news', 'interview', 'tv']),
+    kind: z.enum(['press-release', 'news', 'interview', 'tv', 'video']),
     url: httpsUrl(),
   }),
 });
