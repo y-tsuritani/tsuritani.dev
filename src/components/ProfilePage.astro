@@ -15,7 +15,6 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const otherLang: Lang = lang === 'ja' ? 'en' : 'ja';
 
 // トップページには各セクションの新着を3件ずつ出す
 const LATEST = 3;
@@ -38,10 +37,7 @@ const latestPress = (await getPress()).slice(0, LATEST);
     />
     <div>
       <p class="prompt" aria-hidden="true">whoami<span class="cursor"></span></p>
-      <h1>
-        {profile.name[lang]}
-        <span class="name-sub" lang={otherLang}>{profile.nameSub[lang]}</span>
-      </h1>
+      <h1 lang="en">{profile.name[lang]}</h1>
       <p class="role">{profile.role[lang]} @ {profile.location[lang]}</p>
       {profile.bio[lang].map((paragraph) => <p class="bio">{paragraph}</p>)}
     </div>
