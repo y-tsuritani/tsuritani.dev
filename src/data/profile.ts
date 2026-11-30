@@ -28,6 +28,8 @@ type Certification = {
   name: string;
   /** 取得年月（例：2026-08） */
   date: string;
+  /** 資格の証明ページ（Accredible など）。URL の #acc.… は共有の追跡用なので付けない */
+  url?: string;
 };
 
 export const profile = {
@@ -125,10 +127,26 @@ export const profile = {
   ],
   // 資格（新しい順）。名称と取得年月は LinkedIn の記載に合わせる
   certifications: [
-    { name: 'Databricks Certified Machine Learning Engineer Associate', date: '2026-08' },
-    { name: 'Databricks Certified Data Analyst Associate', date: '2026-07' },
-    { name: 'Databricks Certified Generative AI Engineer Associate', date: '2026-07' },
-    { name: 'Databricks Certified Data Engineer Associate', date: '2026-06' },
+    {
+      name: 'Databricks Certified Machine Learning Engineer Associate',
+      date: '2026-08',
+      url: 'https://credentials.databricks.com/0ba2d832-a8ee-4630-b575-307826b4d481',
+    },
+    {
+      name: 'Databricks Certified Data Analyst Associate',
+      date: '2026-07',
+      url: 'https://credentials.databricks.com/3e081f5c-739a-4ad3-a9af-cb560aefb262',
+    },
+    {
+      name: 'Databricks Certified Generative AI Engineer Associate',
+      date: '2026-07',
+      url: 'https://credentials.databricks.com/9afd0707-b07a-4828-b98b-0d1ff5b54f0a',
+    },
+    {
+      name: 'Databricks Certified Data Engineer Associate',
+      date: '2026-06',
+      url: 'https://credentials.databricks.com/8e425829-cb2b-4099-839e-2a4c1a081268',
+    },
     { name: 'Google Cloud Professional Cloud Architect', date: '2026-02' },
     { name: 'Google Cloud Professional Data Engineer', date: '2025-09' },
   ],
@@ -163,6 +181,7 @@ export const ui = {
   careerHeading: { ja: '経歴', en: 'Career' },
   skillsHeading: { ja: '技術領域', en: 'Skills' },
   certificationsHeading: { ja: '資格', en: 'Certifications' },
+  credentialLink: { ja: '証明ページ', en: 'Verify' },
   navLabel: { ja: 'サイト内のページ', en: 'Site pages' },
   viewAll: { ja: 'すべて見る', en: 'View all' },
   sourceCode: { ja: 'このサイトのソースコード', en: 'Source code of this site' },
@@ -220,4 +239,5 @@ export const pressKindLabel = {
   news: { ja: '報道', en: 'News' },
   interview: { ja: 'インタビュー', en: 'Interview' },
   tv: { ja: 'テレビ', en: 'TV' },
+  video: { ja: '動画', en: 'Video' },
 } satisfies Record<string, Localized>;

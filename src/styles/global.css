@@ -544,3 +544,16 @@ section + section {
   white-space: nowrap;
   border: 0;
 }
+
+/* 資格の証明ページへのリンク */
+.credential-link {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.credential-link::before {
+  content: '✓ ';
+  content: '✓ ' / '';
+  color: var(--accent);
+}

@@ -3,7 +3,7 @@
 # - 同じ発表が複数の場所に載っている場合は、代表の1件だけを載せる
 # - 記事本文に市区町村など、載せない情報が書かれていないか確認してから追加する
 # - id は一意な英数字。並び順は自由（表示時に日付の新しい順に並べる）
-# - kind: press-release / news / interview / tv
+# - kind: press-release / news / interview / tv / video
 
 - id: 2026-10-toyama-shimbun-office
   date: 2026-10-08
@@ -53,3 +53,17 @@
   outlet: ギックス
   kind: press-release
   url: https://www.gixo.jp/news-press/30649/
+
+- id: 2025-05-gixo-blog-interview
+  date: 2025-05-09
+  title: 学べる環境を活かして、2年半でリードエンジニアに成長。フルフレックス・フルリモートで働く一日を紹介
+  outlet: ギックス 公式ブログ
+  kind: interview
+  url: https://www.gixo.jp/blog/27327/
+
+- id: 2023-09-gixo-company-video
+  date: 2023-09-08
+  title: 社員3名が登場する会社紹介動画を公開しました
+  outlet: ギックス 公式ブログ
+  kind: video
+  url: https://www.gixo.jp/blog/22628/
