@@ -523,6 +523,43 @@ section + section {
   color: #ff9bce;
 }
 
+/* 資格のバッジ */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 40rem) {
+  .badge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.badge-grid .card {
+  align-items: center;
+  text-align: center;
+}
+
+.badge-image {
+  width: 100%;
+  max-width: 9rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.badge-name {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.badge-grid .credential-link {
+  align-self: center;
+  margin-top: auto;
+}
+
 /* 画面には出さず、読み上げだけする */
 .visually-hidden {
   position: absolute;
