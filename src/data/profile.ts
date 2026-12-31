@@ -137,7 +137,7 @@ export const profile = {
     'Generative AI',
   ],
   // 資格（新しい順）。名称と取得年月は LinkedIn の記載に合わせる
-  // Google Cloud の資格は url を書かない。証明ページはサイトからリンクしない（#28）
+  // url は発行元の証明ページ（扱いは AGENTS.md の「例外」を参照）
   certifications: [
     {
       name: 'Databricks Certified Machine Learning Engineer Associate', badge: mlBadge,
@@ -159,8 +159,17 @@ export const profile = {
       date: '2026-06',
       url: 'https://credentials.databricks.com/8e425829-cb2b-4099-839e-2a4c1a081268',
     },
-    { name: 'Google Cloud Professional Cloud Architect', badge: cloudArchitectBadge, date: '2026-02' },
-    { name: 'Google Cloud Professional Data Engineer', badge: professionalDataEngineerBadge, date: '2025-09', firstDate: '2023-06' },
+    {
+      name: 'Google Cloud Professional Cloud Architect', badge: cloudArchitectBadge,
+      date: '2026-02',
+      url: 'https://www.credly.com/badges/a9fbd1fe-25d9-4a83-8c38-43c718987bd3/public_url',
+    },
+    {
+      name: 'Google Cloud Professional Data Engineer', badge: professionalDataEngineerBadge,
+      date: '2025-09',
+      firstDate: '2023-06',
+      url: 'https://www.credly.com/badges/09d1ddda-a06a-4f5e-864e-4e6577d195ad/public_url',
+    },
   ],
 } satisfies {
   name: Localized;
