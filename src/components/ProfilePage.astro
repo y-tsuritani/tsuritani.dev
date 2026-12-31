@@ -164,20 +164,28 @@ const stats = [
 
   <section aria-labelledby="certifications-heading">
     <h2 id="certifications-heading">{ui.certificationsHeading[lang]}</h2>
-    <ul class="timeline">
+    <ul class="badge-grid">
       {
         profile.certifications.map((c) => (
-          <li>
-            <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
-            <span class="timeline-body">
-              {c.name}
-              {c.url && (
-                <a class="credential-link" href={c.url}>
-                  {ui.credentialLink[lang]}
-                  <span class="visually-hidden"> {c.name}</span>
-                </a>
+          <li class="card">
+            {/* 名前は下の文字で読めるので、画像の代替テキストは空にする */}
+            <Image class="badge-image" src={c.badge} alt="" width={144} densities={[1, 2]} />
+            <p class="badge-name">{c.name}</p>
+            <p class="card-label">
+              <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
+              {c.firstDate && (
+                <span>
+                  {' '}
+                  ({ui.firstAcquired[lang]} <time datetime={c.firstDate}>{formatYearMonth(c.firstDate, lang)}</time>)
+                </span>
               )}
-            </span>
+            </p>
+            {c.url && (
+              <a class="credential-link" href={c.url}>
+                {ui.credentialLink[lang]}
+                <span class="visually-hidden"> {c.name}</span>
+              </a>
+            )}
           </li>
         ))
       }

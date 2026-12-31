@@ -1,6 +1,13 @@
 // サイトの文言は、日英をセットでこのファイルに置く。
 // `Localized` 型で両方の言語を必須にしているので、片方だけ書き忘れると型エラーになる。
 
+import mlBadge from '../assets/badges/databricks-machine-learning-engineer-associate.png';
+import analystBadge from '../assets/badges/databricks-data-analyst-associate.png';
+import genAiBadge from '../assets/badges/databricks-generative-ai-engineer-associate.png';
+import dataEngineerBadge from '../assets/badges/databricks-data-engineer-associate.png';
+import cloudArchitectBadge from '../assets/badges/google-cloud-professional-cloud-architect.png';
+import professionalDataEngineerBadge from '../assets/badges/google-cloud-professional-data-engineer.png';
+
 export const languages = ['ja', 'en'] as const;
 export type Lang = (typeof languages)[number];
 export type Localized<T = string> = Record<Lang, T>;
@@ -26,8 +33,12 @@ type CareerItem = {
 
 type Certification = {
   name: string;
-  /** 取得年月（例：2026-08） */
+  /** 取得年月（例：2026-08）。取り直した資格は、今の資格の取得年月 */
   date: string;
+  /** 失効して取り直した資格の、最初の取得年月 */
+  firstDate?: string;
+  /** 認定バッジの画像。加工せずに使う */
+  badge: ImageMetadata;
   /** 資格の証明ページ（Accredible など）。URL の #acc.… は共有の追跡用なので付けない */
   url?: string;
 };
@@ -126,29 +137,30 @@ export const profile = {
     'Generative AI',
   ],
   // 資格（新しい順）。名称と取得年月は LinkedIn の記載に合わせる
+  // Google Cloud の資格は url を書かない。証明ページはサイトからリンクしない（#28）
   certifications: [
     {
-      name: 'Databricks Certified Machine Learning Engineer Associate',
+      name: 'Databricks Certified Machine Learning Engineer Associate', badge: mlBadge,
       date: '2026-08',
       url: 'https://credentials.databricks.com/0ba2d832-a8ee-4630-b575-307826b4d481',
     },
     {
-      name: 'Databricks Certified Data Analyst Associate',
+      name: 'Databricks Certified Data Analyst Associate', badge: analystBadge,
       date: '2026-07',
       url: 'https://credentials.databricks.com/3e081f5c-739a-4ad3-a9af-cb560aefb262',
     },
     {
-      name: 'Databricks Certified Generative AI Engineer Associate',
+      name: 'Databricks Certified Generative AI Engineer Associate', badge: genAiBadge,
       date: '2026-07',
       url: 'https://credentials.databricks.com/9afd0707-b07a-4828-b98b-0d1ff5b54f0a',
     },
     {
-      name: 'Databricks Certified Data Engineer Associate',
+      name: 'Databricks Certified Data Engineer Associate', badge: dataEngineerBadge,
       date: '2026-06',
       url: 'https://credentials.databricks.com/8e425829-cb2b-4099-839e-2a4c1a081268',
     },
-    { name: 'Google Cloud Professional Cloud Architect', date: '2026-02' },
-    { name: 'Google Cloud Professional Data Engineer', date: '2025-09' },
+    { name: 'Google Cloud Professional Cloud Architect', badge: cloudArchitectBadge, date: '2026-02' },
+    { name: 'Google Cloud Professional Data Engineer', badge: professionalDataEngineerBadge, date: '2025-09', firstDate: '2023-06' },
   ],
 } satisfies {
   name: Localized;
@@ -180,6 +192,7 @@ export const ui = {
   careerHeading: { ja: '経歴', en: 'Career' },
   skillsHeading: { ja: '技術領域', en: 'Skills' },
   certificationsHeading: { ja: '資格', en: 'Certifications' },
+  firstAcquired: { ja: '初回', en: 'first earned' },
   credentialLink: { ja: '証明ページ', en: 'Verify' },
   navLabel: { ja: 'サイト内のページ', en: 'Site pages' },
   viewAll: { ja: 'すべて見る', en: 'View all' },

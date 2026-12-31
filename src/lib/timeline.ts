@@ -1,6 +1,6 @@
 // トップページの数字カードと年表グラフのためのデータを、ビルド時に集計する
 import type { CollectionEntry } from 'astro:content';
-import { profile, type Lang } from '../data/profile';
+import { profile, ui, type Lang } from '../data/profile';
 import { formatDate, formatYearMonth, isoDate } from './format';
 
 /** 年表の左端。これより前の出来事は年表に出さない（経歴の一覧には出る） */
@@ -80,11 +80,18 @@ export function buildTimeline(
     ),
     lane(
       'certifications',
-      profile.certifications.map((c) => ({
-        yearMonth: c.date,
-        kind: 'certification',
-        label: monthly(c.date, c.name),
-      })),
+      profile.certifications.flatMap((c): Item[] => [
+        { yearMonth: c.date, kind: 'certification', label: monthly(c.date, c.name) },
+        ...(c.firstDate
+          ? [
+              {
+                yearMonth: c.firstDate,
+                kind: 'certification' as const,
+                label: monthly(c.firstDate, `${c.name} (${ui.firstAcquired[lang]})`),
+              },
+            ]
+          : []),
+      ]),
     ),
     lane(
       'press',
