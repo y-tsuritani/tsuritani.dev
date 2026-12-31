@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../data/profile';
+import { formatDate, isoDate } from '../lib/format';
+
+interface Props {
+  lang: Lang;
+  items: CollectionEntry<'articles'>[];
+}
+
+const { lang, items } = Astro.props;
+---
+
+<ul class="thumb-grid">
+  {
+    items.map(({ data }) => (
+      <li class="card thumb-card">
+        <div class="thumb">
+          {data.type && <span class={`thumb-type mark-${data.type}`}>{data.type.toUpperCase()}</span>}
+          <span aria-hidden="true">{data.emoji ?? '📝'}</span>
+        </div>
+        <div class="thumb-body">
+          <p class="card-title">
+            <a
+              class="card-link"
+              href={data.url[lang]}
+              lang={lang === 'en' && data.translated ? 'en' : 'ja'}
+            >
+              {data.title[lang]}
+            </a>
+          </p>
+          <p class="card-meta article-meta">
+            <time datetime={isoDate(data.publishedAt)}>{formatDate(data.publishedAt, lang)}</time>
+            {data.likes !== undefined && (
+              <span class="likes">
+                <span aria-hidden="true">♥</span> {data.likes}
+                <span class="visually-hidden">{ui.articleLikes[lang]}</span>
+              </span>
+            )}
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ul>

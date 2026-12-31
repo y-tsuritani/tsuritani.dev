@@ -4,11 +4,15 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import avatar from '../assets/avatar.jpg';
 import Base from '../layouts/Base.astro';
 import ActivityList from './ActivityList.astro';
-import ArticleList from './ArticleList.astro';
+import ArticleThumbnails from './ArticleThumbnails.astro';
 import PressList from './PressList.astro';
+import RecentArticles from './RecentArticles.astro';
+import Sparkline from './Sparkline.astro';
+import Timeline from './Timeline.astro';
 import { profile, ui, type Lang } from '../data/profile';
 import { getActivities, getArticles, getPress } from '../lib/collections';
-import { formatYearMonth } from '../lib/format';
+import { formatYearMonth, isoDate } from '../lib/format';
+import { buildTimeline, monthsUntil } from '../lib/timeline';
 
 interface Props {
   lang: Lang;
@@ -18,9 +22,51 @@ const { lang } = Astro.props;
 
 // トップページには各セクションの新着を3件ずつ出す
 const LATEST = 3;
-const latestArticles = (await getArticles()).slice(0, LATEST);
-const latestActivities = (await getActivities()).slice(0, LATEST);
-const latestPress = (await getPress()).slice(0, LATEST);
+const POPULAR = 6;
+const RECENT = 5;
+const articles = await getArticles();
+const activities = await getActivities();
+const press = await getPress();
+const latestActivities = activities.slice(0, LATEST);
+const latestPress = press.slice(0, LATEST);
+const recentArticles = articles.slice(0, RECENT);
+
+// RSS に切り替わったときは最新20件だけで、いいね数もない。件数や人気順は正しく出せないので隠す
+const complete = articles.length > 0 && articles.every(({ data }) => data.likes !== undefined);
+const popularArticles = complete
+  ? [...articles].sort((x, y) => y.data.likes! - x.data.likes!).slice(0, POPULAR)
+  : [];
+
+const now = new Date();
+const timeline = buildTimeline(lang, { articles: complete ? articles : [], activities, press }, now);
+
+// 数字カード。折れ線は月ごとの推移
+const months = monthsUntil(now);
+const articleMonths = articles.map(({ data }) => isoDate(data.publishedAt).slice(0, 7));
+const recentMonths = new Set(months.slice(-12));
+const certificationMonths = profile.certifications.map((c) => c.date);
+const cumulative = (dates: string[]) => months.map((m) => dates.filter((d) => d <= m).length);
+const stats = [
+  ...(complete
+    ? [
+        {
+          label: ui.statArticles[lang],
+          value: articles.length,
+          series: cumulative(articleMonths),
+        },
+        {
+          label: ui.statRecentArticles[lang],
+          value: articleMonths.filter((m) => recentMonths.has(m)).length,
+          series: months.slice(-12).map((m) => articleMonths.filter((d) => d === m).length),
+        },
+      ]
+    : []),
+  {
+    label: ui.statCertifications[lang],
+    value: profile.certifications.length,
+    series: cumulative(certificationMonths),
+  },
+];
 ---
 
 <Base lang={lang} title={ui.siteTitle[lang]} description={ui.description[lang]}>
@@ -40,69 +86,51 @@ const latestPress = (await getPress()).slice(0, LATEST);
       <h1 lang="en">{profile.name[lang]}</h1>
       <p class="role">{profile.role[lang]} @ {profile.location[lang]}</p>
       {profile.bio[lang].map((paragraph) => <p class="bio">{paragraph}</p>)}
+      <ul class="hero-links" aria-label={ui.linksHeading[lang]}>
+        {
+          profile.links.map((l) => (
+            <li>
+              <a href={l.url} rel="me">
+                <strong>{l.label}</strong> <span>{l.handle}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
-  <section aria-labelledby="affiliations-heading">
-    <h2 id="affiliations-heading">{ui.affiliationsHeading[lang]}</h2>
-    <ul class="card-grid">
-      {
-        profile.affiliations.map((a) => (
-          <li class="card">
-            <p class="card-title">
-              {a.url ? (
-                <a class="card-link" href={a.url}>
-                  {a.org[lang]}
-                </a>
-              ) : (
-                a.org[lang]
-              )}
-            </p>
-            <p class="card-meta">{a.role[lang]}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <ul class="stats">
+    {
+      stats.map((stat) => (
+        <li class="card">
+          <span class="card-label">{stat.label}</span>
+          <span class="stat-value">{stat.value}</span>
+          <Sparkline values={stat.series} />
+        </li>
+      ))
+    }
+  </ul>
 
-  <section aria-labelledby="links-heading">
-    <h2 id="links-heading">{ui.linksHeading[lang]}</h2>
-    <ul class="card-grid compact">
-      {
-        profile.links.map((l) => (
-          <li class="card">
-            <a class="card-link" href={l.url} rel="me">
-              {l.label}
-            </a>
-            <span class="card-label">{l.handle}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section aria-labelledby="career-heading">
-    <h2 id="career-heading">{ui.careerHeading[lang]}</h2>
-    <ul class="timeline">
-      {
-        profile.career.map((c) => (
-          <li>
-            <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
-            <span class="timeline-body">
-              {c.title[lang]}
-              {c.detail && <span class="timeline-detail">{c.detail[lang]}</span>}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
+  <section aria-labelledby="timeline-heading">
+    <h2 id="timeline-heading">{ui.timelineHeading[lang]}</h2>
+    <Timeline lang={lang} timeline={timeline} />
   </section>
 
   {
-    latestArticles.length > 0 && (
-      <section aria-labelledby="latest-articles-heading">
-        <h2 id="latest-articles-heading">{ui.articlesHeading[lang]}</h2>
-        <ArticleList lang={lang} items={latestArticles} />
+    popularArticles.length > 0 && (
+      <section aria-labelledby="popular-articles-heading">
+        <h2 id="popular-articles-heading">{ui.popularArticlesHeading[lang]}</h2>
+        <ArticleThumbnails lang={lang} items={popularArticles} />
+      </section>
+    )
+  }
+
+  {
+    recentArticles.length > 0 && (
+      <section aria-labelledby="recent-articles-heading">
+        <h2 id="recent-articles-heading">{ui.recentArticlesHeading[lang]}</h2>
+        <RecentArticles lang={lang} items={recentArticles} />
         <p class="more">
           <a href={getRelativeLocaleUrl(lang, 'articles/')}>{ui.viewAll[lang]}</a>
         </p>
@@ -134,13 +162,6 @@ const latestPress = (await getPress()).slice(0, LATEST);
     )
   }
 
-  <section aria-labelledby="skills-heading">
-    <h2 id="skills-heading">{ui.skillsHeading[lang]}</h2>
-    <ul class="tags">
-      {profile.skills.map((s) => <li>{s}</li>)}
-    </ul>
-  </section>
-
   <section aria-labelledby="certifications-heading">
     <h2 id="certifications-heading">{ui.certificationsHeading[lang]}</h2>
     <ul class="timeline">
@@ -160,6 +181,52 @@ const latestPress = (await getPress()).slice(0, LATEST);
           </li>
         ))
       }
+    </ul>
+  </section>
+
+  <section aria-labelledby="career-heading">
+    <h2 id="career-heading">{ui.careerHeading[lang]}</h2>
+    <ul class="timeline">
+      {
+        profile.career.map((c) => (
+          <li>
+            <time datetime={c.date}>{formatYearMonth(c.date, lang)}</time>
+            <span class="timeline-body">
+              {c.title[lang]}
+              {c.detail && <span class="timeline-detail">{c.detail[lang]}</span>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="affiliations-heading">
+    <h2 id="affiliations-heading">{ui.affiliationsHeading[lang]}</h2>
+    <ul class="card-grid">
+      {
+        profile.affiliations.map((a) => (
+          <li class="card">
+            <p class="card-title">
+              {a.url ? (
+                <a class="card-link" href={a.url}>
+                  {a.org[lang]}
+                </a>
+              ) : (
+                a.org[lang]
+              )}
+            </p>
+            <p class="card-meta">{a.role[lang]}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="skills-heading">
+    <h2 id="skills-heading">{ui.skillsHeading[lang]}</h2>
+    <ul class="tags">
+      {profile.skills.map((s) => <li>{s}</li>)}
     </ul>
   </section>
 </Base>

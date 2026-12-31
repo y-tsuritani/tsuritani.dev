@@ -47,6 +47,7 @@ const articles = defineCollection({
     url: z.object({ ja: zennUrl(), en: zennUrl() }),
     translated: z.boolean(),
     publishedAt: z.coerce.date(),
+    type: z.enum(['tech', 'idea']).optional(),
     emoji: z.string().optional(),
     likes: z.number().int().nonnegative().optional(),
   }),

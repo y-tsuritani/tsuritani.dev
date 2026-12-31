@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../data/profile';
+import { formatDate, isoDate } from '../lib/format';
+
+interface Props {
+  lang: Lang;
+  items: CollectionEntry<'articles'>[];
+}
+
+const { lang, items } = Astro.props;
+---
+
+<ul class="recent-list">
+  {
+    items.map(({ data }) => (
+      <li>
+        <time datetime={isoDate(data.publishedAt)}>{formatDate(data.publishedAt, lang)}</time>
+        <span class="article-emoji" aria-hidden="true">
+          {data.emoji ?? '📝'}
+        </span>
+        <a href={data.url[lang]} lang={lang === 'en' && data.translated ? 'en' : 'ja'}>
+          {data.title[lang]}
+        </a>
+      </li>
+    ))
+  }
+</ul>
