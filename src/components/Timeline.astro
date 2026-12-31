@@ -1,0 +1,98 @@
+---
+import { ui, type Lang } from '../data/profile';
+import type { buildTimeline, LaneId } from '../lib/timeline';
+
+interface Props {
+  lang: Lang;
+  timeline: ReturnType<typeof buildTimeline>;
+}
+
+const { lang, timeline } = Astro.props;
+const laneLabel: Record<LaneId, string> = {
+  articles: ui.articlesHeading[lang],
+  certifications: ui.certificationsHeading[lang],
+  press: ui.pressHeading[lang],
+  activities: ui.activitiesHeading[lang],
+  career: ui.careerHeading[lang],
+};
+const lanes = timeline.lanes.filter((lane) => lane.marks.length > 0);
+const yearsInTable = [...new Set(timeline.months.map((m) => m.slice(0, 4)))];
+// 表では、年ごとの件数を出す。位置（x）から月を引く
+const countIn = (marks: { x: number }[], year: string) =>
+  marks.filter((m) => timeline.months[Math.floor((m.x / 100) * timeline.months.length)].startsWith(year))
+    .length;
+---
+
+<div class="panel" data-timeline>
+  <ul class="legend">
+    <li><span class="swatch mark-tech"></span>{ui.timelineTech[lang]}</li>
+    <li><span class="swatch mark-idea"></span>{ui.timelineIdea[lang]}</li>
+    <li>{ui.timelineUnit[lang]}</li>
+  </ul>
+  {/* 図は読み上げの対象から外し、同じ内容を下の表と各一覧で読めるようにする */}
+  <div class="chart-scroll" aria-hidden="true">
+    <div class="chart">
+      {
+        lanes.map((lane) => (
+          <div class="lane">
+            <span class="lane-label">{laneLabel[lane.id]}</span>
+            <div class="lane-plot" style={`--rows: ${lane.height}`}>
+              {lane.marks.map((m) => (
+                <span
+                  class={`mark mark-${m.kind}`}
+                  style={`--x: ${m.x.toFixed(2)}%; --level: ${m.level}`}
+                  data-label={m.label}
+                  data-lang={m.lang}
+                />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+      <div class="axis">
+        {timeline.years.map((y) => <span style={`left: ${y.x.toFixed(2)}%`}>{y.year}</span>)}
+      </div>
+    </div>
+  </div>
+  <p class="chart-detail" data-detail aria-hidden="true">{ui.timelineHint[lang]}</p>
+  <details class="chart-table">
+    <summary>{ui.timelineTable[lang]}</summary>
+    <table>
+      <thead>
+        <tr>
+          <td></td>
+          {yearsInTable.map((y) => <th scope="col">{y}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          lanes.map((lane) => (
+            <tr>
+              <th scope="row">{laneLabel[lane.id]}</th>
+              {yearsInTable.map((y) => <td>{countIn(lane.marks, y)}</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </details>
+</div>
+
+<script>
+  // マウスを合わせる（タッチでは触れる）と、その点の内容を下の欄に出す
+  for (const chart of document.querySelectorAll('[data-timeline]')) {
+    const detail = chart.querySelector('[data-detail]');
+    const show = (event: Event) => {
+      const mark = (event.target as Element).closest<HTMLElement>('[data-label]');
+      if (!mark || !detail) return;
+      detail.textContent = mark.dataset.label ?? '';
+      if (mark.dataset.lang) detail.setAttribute('lang', mark.dataset.lang);
+      else detail.removeAttribute('lang');
+    };
+    // 幅が狭くて横にはみ出すときは、最新の側を最初に見せる
+    const scroller = chart.querySelector('.chart-scroll');
+    if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+    chart.addEventListener('pointerover', show);
+    chart.addEventListener('click', show);
+  }
+</script>

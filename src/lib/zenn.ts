@@ -17,6 +17,8 @@ export type ZennArticle = {
   /** Zenn が英語版を作っているか。false のときは英語版サイトでも日本語の記事を出す */
   translated: boolean;
   publishedAt: Date;
+  /** 記事の種類。RSS から取ったときはない */
+  type?: 'tech' | 'idea';
   /** RSS から取ったときはない */
   emoji?: string;
   likes?: number;
@@ -42,6 +44,7 @@ type ApiArticle = {
   slug: string;
   title: string;
   path: string;
+  article_type?: string;
   emoji: string;
   liked_count: number;
   published_at: string;
@@ -86,6 +89,7 @@ async function fetchFromApi(): Promise<ZennArticle[]> {
         url: { ja: url, en: translated ? `${url}?locale=en` : url },
         translated,
         publishedAt,
+        type: a.article_type === 'tech' || a.article_type === 'idea' ? a.article_type : undefined,
         emoji: a.emoji || undefined,
         likes: Number.isInteger(a.liked_count) ? a.liked_count : undefined,
       },

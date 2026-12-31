@@ -183,6 +183,21 @@ export const ui = {
   credentialLink: { ja: '証明ページ', en: 'Verify' },
   navLabel: { ja: 'サイト内のページ', en: 'Site pages' },
   viewAll: { ja: 'すべて見る', en: 'View all' },
+  // トップページの数字カード、年表、記事
+  statArticles: { ja: 'Zenn の記事', en: 'Articles on Zenn' },
+  statRecentArticles: { ja: '直近12か月に書いた記事', en: 'Articles in the last 12 months' },
+  statCertifications: { ja: '資格', en: 'Certifications' },
+  timelineHeading: { ja: 'これまでの動き', en: 'Timeline' },
+  timelineTech: { ja: '記事（Tech）', en: 'Articles (Tech)' },
+  timelineIdea: { ja: '記事（Idea）', en: 'Articles (Idea)' },
+  timelineUnit: { ja: '1マス = 1件', en: 'One mark = one item' },
+  timelineHint: {
+    ja: '点にマウスを合わせるか触れると、内容が表示されます。',
+    en: 'Hover over or tap a mark to see what it is.',
+  },
+  timelineTable: { ja: '年ごとの件数を表で見る', en: 'View yearly counts as a table' },
+  popularArticlesHeading: { ja: 'よく読まれた記事', en: 'Popular articles' },
+  recentArticlesHeading: { ja: '最近の記事', en: 'Recent articles' },
   sourceCode: { ja: 'このサイトのソースコード', en: 'Source code of this site' },
 
   // 記事（Zenn）
