@@ -69,7 +69,7 @@ export const profile = {
   links: [
     { label: 'GitHub', url: 'https://github.com/y-tsuritani', handle: 'y-tsuritani' },
     { label: 'Zenn', url: 'https://zenn.dev/kanaotto', handle: '@kanaotto' },
-    { label: 'X', url: 'https://x.com/tsunotto', handle: '@tsunotto' },
+    { label: 'X', url: 'https://x.com/y_tsuritani', handle: '@y_tsuritani' },
     {
       label: 'LinkedIn',
       url: 'https://www.linkedin.com/in/yuji-tsuritani-877679399',
